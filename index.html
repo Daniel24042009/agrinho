@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ ECOAGRO | Controle de Agrotóxico +/‑</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-side">
+                <div class="logo-icon-side">🌾</div>
+                <h2>ECO<span>AGRO</span></h2>
+                <div class="version">v5.0 - Agro Consciente</div>
+            </div>
+            <div class="farmer-profile">
+                <div class="profile-avatar">👨‍🌾</div>
+                <div class="profile-info">
+                    <strong>Antônio Santos</strong>
+                    <span>Fazenda Sol Nascente</span>
+                </div>
+            </div>
+
+            <!-- WIDGET DO CLIMA DINÂMICO - 7 DIAS -->
+            <div class="weather-widget" id="weatherWidget">
+                <div class="weather-header">🌤️ PREVISÃO DO TEMPO</div>
+                <div class="weather-main">
+                    <div class="weather-icon" id="weatherIcon">☀️</div>
+                    <div class="weather-temp" id="weatherTemp">28°C</div>
+                </div>
+                <div class="weather-desc" id="weatherDesc">Ensolarado</div>
+                <div class="weather-details">
+                    <div class="weather-detail">💧 <span id="weatherHumidity">65%</span></div>
+                    <div class="weather-detail">💨 <span id="weatherWind">12 km/h</span></div>
+                    <div class="weather-detail">🌡️ <span id="weatherFeels">29°</span></div>
+                </div>
+                <div class="forecast-container" id="weatherForecast"></div>
+            </div>
+
+            <!-- RISCO DE AGROTÓXICO -->
+            <div class="risk-widget">
+                <div style="font-size: 14px; margin-bottom: 10px;">⚠️ RISCO DE AGROTÓXICO</div>
+                <div class="risk-level" id="riskLevel">MÉDIO</div>
+                <div id="riskDescription" style="font-size: 11px;">Uso moderado de defensivos</div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-title">🌱 Pontuação Sustentável</div>
+                <div class="score-value" id="sustainabilityScore">0</div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="reportContent">
+            <header class="main-header">
+                <div>
+                    <h1>Painel de Gestão Sustentável</h1>
+                    <p>Monitoramento em tempo real da sua fazenda</p>
+                </div>
+                <button class="btn-report" id="btnExportPDF">📄 Exportar Relatório</button>
+            </header>
+
+            <!-- CARDS -->
+            <div class="cards-grid">
+                <div class="metric-card">
+                    <div class="metric-header"><div class="metric-icon blue">💧</div><div><h3>Água</h3><p>Consumo por hectare</p></div></div>
+                    <div class="metric-value" id="waterValue">2,350</div>
+                    <div class="metric-footer"><span>Meta: 1,800 m³</span><span id="waterTrend">🔻</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><div class="metric-icon green">🌫️</div><div><h3>Carbono</h3><p>Emissões totais</p></div></div>
+                    <div class="metric-value" id="carbonValue">1,850</div>
+                    <div class="metric-footer"><span>Meta: 1,200 kg</span><span id="carbonTrend">🔻</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><div class="metric-icon forest">🌳</div><div><h3>Floresta</h3><p>Área preservada</p></div></div>
+                    <div class="metric-value" id="forestValue">22%</div>
+                    <div class="metric-footer"><span>Meta: 35%</span><span id="forestTrend">🔺</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><div class="metric-icon orange">📈</div><div><h3>Produtividade</h3><p>Grãos por hectare</p></div></div>
+                    <div class="metric-value" id="prodValue">4.8</div>
+                    <div class="metric-footer"><span>Meta: 6.5 t/ha</span><span id="prodTrend">🔺</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header"><div class="metric-icon red" id="agroIcon">🧪</div><div><h3>Agrotóxico</h3><p>Uso na lavoura</p></div></div>
+                    <div class="metric-value" id="agroValue">75<span style="font-size:18px;">%</span></div>
+                    <div class="metric-footer"><span>Meta: 0% (ZERO)</span><span id="agroTrend">🔻</span></div>
+                </div>
+            </div>
+
+            <!-- GRÁFICOS DE BARRAS CSS -->
+            <div class="charts-wrapper">
+                <div class="section-header"><h2>📊 Indicadores Ambientais</h2><div>✅ Dados em tempo real</div></div>
+                <div class="chart-group">
+                    <div class="chart-single">
+                        <div class="chart-title"><span>💧 Consumo de Água</span><span class="chart-current" id="waterCurrentLabel">2,350 m³</span></div>
+                        <div class="chart-bg"><div class="chart-fill water-fill" id="waterFillChart"></div></div>
+                    </div>
+                    <div class="chart-single">
+                        <div class="chart-title"><span>🌫️ Emissões de CO₂</span><span class="chart-current" id="carbonCurrentLabel">1,850 kg</span></div>
+                        <div class="chart-bg"><div class="chart-fill carbon-fill" id="carbonFillChart"></div></div>
+                    </div>
+                    <div class="chart-single">
+                        <div class="chart-title"><span>🌳 Floresta Preservada</span><span class="chart-current" id="forestCurrentLabel">22%</span></div>
+                        <div class="chart-bg"><div class="chart-fill forest-fill" id="forestFillChart"></div></div>
+                    </div>
+                    <div class="chart-single">
+                        <div class="chart-title"><span>🌽 Produtividade</span><span class="chart-current" id="prodCurrentLabel">4.8 t/ha</span></div>
+                        <div class="chart-bg"><div class="chart-fill prod-fill" id="prodFillChart"></div></div>
+                    </div>
+                    <div class="chart-single">
+                        <div class="chart-title"><span>🧪 Uso de Agrotóxico</span><span class="chart-current" id="agroCurrentLabel">75%</span></div>
+                        <div class="chart-bg"><div class="chart-fill" id="agroFillChart"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AÇÕES SUSTENTÁVEIS -->
+            <div class="actions-panel">
+                <h2>🚀 Ações Sustentáveis</h2>
+                <div class="actions-buttons" id="actionsButtons"></div>
+            </div>
+
+            <!-- LUCRO PROJETADO -->
+            <div class="profit-area">
+                <div><div class="profit-badge">💰 LUCRO PROJETADO</div><div>Com base nas práticas sustentáveis</div></div>
+                <div class="profit-right-side" id="profitAmount">R$ 127.500</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
